@@ -1,0 +1,163 @@
+openapi: 3.1.0
+info:
+  title: Integration Hub (demonstração)
+  version: 1.0.0
+  description: >
+    Hub fictício que sincroniza clientes e pedidos entre loja (REST), CRM (SOQL),
+    ERP (OData V2/V4) e transportadora (SOAP). Sem vínculo com SAP ou Salesforce.
+servers: [{ url: http://localhost:4710/api }]
+paths:
+  /systems:
+    get: { operationId: listSystems, responses: { '200': { description: ok, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/System' } } } } } } }
+  /systems/{id}/fault:
+    put:
+      operationId: setFault
+      description: Injeta uma falha simulada. Afeta as próximas chamadas ao sistema.
+      parameters: [{ $ref: '#/components/parameters/SystemId' }]
+      requestBody: { required: true, content: { application/json: { schema: { type: object, additionalProperties: false, required: [mode], properties: { mode: { $ref: '#/components/schemas/FaultMode' } } } } } }
+      responses:
+        '200': { description: ok, content: { application/json: { schema: { $ref: '#/components/schemas/System' } } } }
+        '404': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /syncs:
+    get:
+      operationId: listSyncs
+      description: Mais recentes primeiro.
+      parameters:
+        - { name: status, in: query, schema: { $ref: '#/components/schemas/SyncStatus' } }
+        - { name: entity, in: query, schema: { $ref: '#/components/schemas/Entity' } }
+        - { name: page, in: query, schema: { type: integer, minimum: 1, default: 1 } }
+        - { name: perPage, in: query, schema: { type: integer, minimum: 1, maximum: 100, default: 20 } }
+      responses:
+        '200': { description: ok, content: { application/json: { schema: { type: object, required: [data, meta], properties: { data: { type: array, items: { $ref: '#/components/schemas/Sync' } }, meta: { $ref: '#/components/schemas/PageMeta' } } } } } }
+    post:
+      operationId: startSync
+      description: >
+        Enfileira uma sincronização. Repetir a mesma Idempotency-Key com o mesmo corpo
+        devolve a sincronização original (200); com corpo diferente, 409. A chave não expira.
+      parameters: [{ name: Idempotency-Key, in: header, required: true, schema: { type: string, minLength: 8, maxLength: 255 } }]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/StartSync' } } } }
+      responses:
+        '200': { description: repetição, content: { application/json: { schema: { $ref: '#/components/schemas/Sync' } } } }
+        '202': { description: aceita, content: { application/json: { schema: { $ref: '#/components/schemas/Sync' } } } }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /syncs/{id}:
+    get:
+      operationId: getSync
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses:
+        '200': { description: ok, content: { application/json: { schema: { $ref: '#/components/schemas/Sync' } } } }
+        '404': { $ref: '#/components/responses/Problem' }
+  /syncs/{id}/retry:
+    post:
+      operationId: retrySync
+      description: Só para status failed. Retoma da etapa que falhou, sem repetir as concluídas, com até 4 novas tentativas. O histórico de tentativas é mantido e a numeração continua.
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses:
+        '202': { description: aceita, content: { application/json: { schema: { $ref: '#/components/schemas/Sync' } } } }
+        '403': { description: escrita com Origin de outro site, content: { application/problem+json: { schema: { $ref: '#/components/schemas/Problem' } } } }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+  /records:
+    get:
+      operationId: listRecords
+      parameters: [{ name: entity, in: query, required: true, schema: { $ref: '#/components/schemas/Entity' } }]
+      responses:
+        '200': { description: ok, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/Record' } } } } }
+        '422': { $ref: '#/components/responses/Problem' }
+  /stats:
+    get: { operationId: getStats, responses: { '200': { description: ok, content: { application/json: { schema: { $ref: '#/components/schemas/Stats' } } } } } }
+components:
+  parameters:
+    Id: { name: id, in: path, required: true, schema: { type: string } }
+    SystemId: { name: id, in: path, required: true, schema: { $ref: '#/components/schemas/SystemId' } }
+  responses:
+    Problem: { description: erro (RFC 9457), content: { application/problem+json: { schema: { $ref: '#/components/schemas/Problem' } } } }
+  schemas:
+    SystemId: { type: string, enum: [storefront, crm, erp, carrier] }
+    Protocol: { type: string, enum: [REST, SOQL, ODATA, SOAP] }
+    FaultMode: { type: string, enum: [none, timeout, server_error, rate_limit] }
+    Entity: { type: string, enum: [customer, order] }
+    SyncStatus: { type: string, enum: [queued, running, retrying, succeeded, failed] }
+    System:
+      type: object
+      required: [id, name, protocol, health, fault, latencyMs]
+      properties:
+        id: { $ref: '#/components/schemas/SystemId' }
+        name: { type: string }
+        protocol: { $ref: '#/components/schemas/Protocol' }
+        health: { type: string, enum: [healthy, degraded, down] }
+        fault: { $ref: '#/components/schemas/FaultMode' }
+        latencyMs: { type: integer, minimum: 0 }
+    StartSync:
+      type: object
+      additionalProperties: false
+      required: [entity, recordId]
+      properties: { entity: { $ref: '#/components/schemas/Entity' }, recordId: { type: string } }
+    Attempt:
+      type: object
+      required: [number, startedAt, durationMs, outcome, httpStatus, error]
+      properties:
+        number: { type: integer, minimum: 1 }
+        startedAt: { type: string, format: date-time }
+        durationMs: { type: integer, minimum: 0 }
+        outcome: { type: string, enum: [success, timeout, server_error, rate_limit, rejected], description: 'rejected é erro definitivo (ex.: 4xx de validação): a etapa falha sem novas tentativas' }
+        httpStatus: { type: [integer, 'null'] }
+        error: { type: [string, 'null'] }
+    Step:
+      type: object
+      required: [key, system, protocol, operation, status, request, response, attempts]
+      properties:
+        key: { type: string }
+        system: { $ref: '#/components/schemas/SystemId' }
+        protocol: { $ref: '#/components/schemas/Protocol' }
+        operation: { type: string }
+        status: { type: string, enum: [pending, running, retrying, succeeded, failed] }
+        request: { type: string, description: 'Mensagem no formato do protocolo (JSON, SOQL, OData ou XML)' }
+        response: { type: [string, 'null'] }
+        attempts: { type: array, description: 'Todas as tentativas, inclusive de execuções anteriores. Máximo de 4 por execução.', items: { $ref: '#/components/schemas/Attempt' } }
+    Sync:
+      type: object
+      required: [id, entity, recordId, status, createdAt, finishedAt, steps]
+      properties:
+        id: { type: string }
+        entity: { $ref: '#/components/schemas/Entity' }
+        recordId: { type: string }
+        status: { $ref: '#/components/schemas/SyncStatus' }
+        createdAt: { type: string, format: date-time }
+        finishedAt: { type: [string, 'null'], format: date-time }
+        steps: { type: array, items: { $ref: '#/components/schemas/Step' } }
+    Record:
+      type: object
+      required: [id, entity, label, updatedAt, externalIds]
+      properties:
+        id: { type: string }
+        entity: { $ref: '#/components/schemas/Entity' }
+        label: { type: string }
+        updatedAt: { type: string, format: date-time }
+        externalIds:
+          type: object
+          description: Id do registro em cada sistema, gravado assim que a etapa daquele sistema conclui; null antes disso. Clientes não têm id na transportadora.
+          required: [storefront, crm, erp, carrier]
+          additionalProperties: { type: [string, 'null'] }
+    Stats:
+      type: object
+      required: [total, succeeded, failed, inProgress, retriedAndRecovered, averageDurationMs]
+      properties:
+        total: { type: integer }
+        succeeded: { type: integer }
+        failed: { type: integer }
+        inProgress: { type: integer }
+        retriedAndRecovered: { type: integer, description: 'Sincronizações concluídas com sucesso após pelo menos uma tentativa falha' }
+        averageDurationMs: { type: [integer, 'null'] }
+    PageMeta:
+      type: object
+      required: [page, perPage, total]
+      properties: { page: { type: integer }, perPage: { type: integer }, total: { type: integer } }
+    Problem:
+      type: object
+      required: [type, title, status, code]
+      properties: { type: { type: string }, title: { type: string }, status: { type: integer }, code: { type: string }, detail: { type: string }, errors: { type: object, additionalProperties: { type: array, items: { type: string } } } }

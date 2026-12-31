@@ -1,0 +1,17 @@
+# Interface estática (build com adaptador HTTP) servida em 0.0.0.0 dentro do contêiner.
+FROM node:22-alpine AS build
+ENV CI=1
+WORKDIR /repo
+COPY . .
+ARG VITE_API_BASE=http://127.0.0.1:4710
+RUN corepack enable && pnpm install --frozen-lockfile \
+ && VITE_ADAPTER=http VITE_API_BASE=$VITE_API_BASE pnpm exec vite build --config web/vite.config.ts
+
+FROM node:22-alpine
+WORKDIR /app
+ENV HOST=0.0.0.0 PORT=4711
+COPY web/e2e/serve-dist.mjs ./serve-dist.mjs
+COPY --from=build /repo/dist-web ./dist-web
+ENV DIST_DIR=/app/dist-web
+USER node
+CMD ["node", "serve-dist.mjs"]

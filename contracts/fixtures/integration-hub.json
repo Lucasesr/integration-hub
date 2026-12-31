@@ -1,0 +1,2239 @@
+{
+  "systems": [
+    {
+      "id": "storefront",
+      "name": "Loja virtual",
+      "protocol": "REST",
+      "health": "healthy",
+      "fault": "none",
+      "latencyMs": 84
+    },
+    {
+      "id": "crm",
+      "name": "CRM",
+      "protocol": "SOQL",
+      "health": "healthy",
+      "fault": "none",
+      "latencyMs": 212
+    },
+    {
+      "id": "erp",
+      "name": "ERP",
+      "protocol": "ODATA",
+      "health": "healthy",
+      "fault": "none",
+      "latencyMs": 346
+    },
+    {
+      "id": "carrier",
+      "name": "Transportadora",
+      "protocol": "SOAP",
+      "health": "healthy",
+      "fault": "none",
+      "latencyMs": 418
+    }
+  ],
+  "records": [
+    {
+      "id": "customer_001",
+      "entity": "customer",
+      "label": "Mercado Boa Praça",
+      "updatedAt": "2026-12-21T10:00:00Z",
+      "externalIds": {
+        "storefront": "web-cus-101",
+        "crm": "001DEMO00000101",
+        "erp": "1000000101",
+        "carrier": null
+      }
+    },
+    {
+      "id": "customer_002",
+      "entity": "customer",
+      "label": "Oficina Três Rios",
+      "updatedAt": "2026-12-21T05:00:00Z",
+      "externalIds": {
+        "storefront": "web-cus-102",
+        "crm": "001DEMO00000102",
+        "erp": "1000000102",
+        "carrier": null
+      }
+    },
+    {
+      "id": "customer_003",
+      "entity": "customer",
+      "label": "Padaria Sol Nascente",
+      "updatedAt": "2026-12-21T00:00:00Z",
+      "externalIds": {
+        "storefront": "web-cus-103",
+        "crm": "001DEMO00000103",
+        "erp": "1000000103",
+        "carrier": null
+      }
+    },
+    {
+      "id": "customer_004",
+      "entity": "customer",
+      "label": "Construtora Pedra Lisa",
+      "updatedAt": "2026-12-20T19:00:00Z",
+      "externalIds": {
+        "storefront": "web-cus-104",
+        "crm": "001DEMO00000104",
+        "erp": "1000000104",
+        "carrier": null
+      }
+    },
+    {
+      "id": "customer_005",
+      "entity": "customer",
+      "label": "Clínica Bem Cuidar",
+      "updatedAt": "2026-12-20T14:00:00Z",
+      "externalIds": {
+        "storefront": "web-cus-105",
+        "crm": "001DEMO00000105",
+        "erp": "1000000105",
+        "carrier": null
+      }
+    },
+    {
+      "id": "customer_006",
+      "entity": "customer",
+      "label": "Livraria Página Dois",
+      "updatedAt": "2026-12-20T09:00:00Z",
+      "externalIds": {
+        "storefront": "web-cus-106",
+        "crm": "001DEMO00000106",
+        "erp": "1000000106",
+        "carrier": null
+      }
+    },
+    {
+      "id": "customer_007",
+      "entity": "customer",
+      "label": "Pousada Mar Calmo",
+      "updatedAt": "2026-12-20T04:00:00Z",
+      "externalIds": {
+        "storefront": "web-cus-107",
+        "crm": null,
+        "erp": null,
+        "carrier": null
+      }
+    },
+    {
+      "id": "customer_008",
+      "entity": "customer",
+      "label": "Escola Novo Traço",
+      "updatedAt": "2026-12-19T23:00:00Z",
+      "externalIds": {
+        "storefront": "web-cus-108",
+        "crm": null,
+        "erp": null,
+        "carrier": null
+      }
+    },
+    {
+      "id": "order_001",
+      "entity": "order",
+      "label": "PED-2036 · Escola Novo Traço",
+      "updatedAt": "2026-12-21T10:00:00Z",
+      "externalIds": {
+        "storefront": "web-ord-101",
+        "crm": "801DEMO00000101",
+        "erp": null,
+        "carrier": null
+      }
+    },
+    {
+      "id": "order_002",
+      "entity": "order",
+      "label": "PED-2035 · Padaria Sol Nascente",
+      "updatedAt": "2026-12-21T05:00:00Z",
+      "externalIds": {
+        "storefront": "web-ord-102",
+        "crm": null,
+        "erp": null,
+        "carrier": null
+      }
+    },
+    {
+      "id": "order_003",
+      "entity": "order",
+      "label": "PED-2034 · Oficina Três Rios",
+      "updatedAt": "2026-12-21T00:00:00Z",
+      "externalIds": {
+        "storefront": "web-ord-103",
+        "crm": null,
+        "erp": null,
+        "carrier": null
+      }
+    },
+    {
+      "id": "order_004",
+      "entity": "order",
+      "label": "PED-2033 · Escola Novo Traço",
+      "updatedAt": "2026-12-20T19:00:00Z",
+      "externalIds": {
+        "storefront": "web-ord-104",
+        "crm": null,
+        "erp": null,
+        "carrier": null
+      }
+    },
+    {
+      "id": "order_005",
+      "entity": "order",
+      "label": "PED-2032 · Escola Novo Traço",
+      "updatedAt": "2026-12-20T14:00:00Z",
+      "externalIds": {
+        "storefront": "web-ord-105",
+        "crm": "801DEMO00000105",
+        "erp": "4500000105",
+        "carrier": "TRK000000105"
+      }
+    },
+    {
+      "id": "order_006",
+      "entity": "order",
+      "label": "PED-2031 · Livraria Página Dois",
+      "updatedAt": "2026-12-20T09:00:00Z",
+      "externalIds": {
+        "storefront": "web-ord-106",
+        "crm": "801DEMO00000106",
+        "erp": "4500000106",
+        "carrier": "TRK000000106"
+      }
+    },
+    {
+      "id": "order_007",
+      "entity": "order",
+      "label": "PED-2030 · Mercado Boa Praça",
+      "updatedAt": "2026-12-20T04:00:00Z",
+      "externalIds": {
+        "storefront": "web-ord-107",
+        "crm": "801DEMO00000107",
+        "erp": "4500000107",
+        "carrier": "TRK000000107"
+      }
+    },
+    {
+      "id": "order_008",
+      "entity": "order",
+      "label": "PED-2029 · Clínica Bem Cuidar",
+      "updatedAt": "2026-12-19T23:00:00Z",
+      "externalIds": {
+        "storefront": "web-ord-108",
+        "crm": "801DEMO00000108",
+        "erp": "4500000108",
+        "carrier": "TRK000000108"
+      }
+    },
+    {
+      "id": "order_009",
+      "entity": "order",
+      "label": "PED-2028 · Construtora Pedra Lisa",
+      "updatedAt": "2026-12-19T18:00:00Z",
+      "externalIds": {
+        "storefront": "web-ord-109",
+        "crm": "801DEMO00000109",
+        "erp": "4500000109",
+        "carrier": "TRK000000109"
+      }
+    },
+    {
+      "id": "order_010",
+      "entity": "order",
+      "label": "PED-2027 · Escola Novo Traço",
+      "updatedAt": "2026-12-19T13:00:00Z",
+      "externalIds": {
+        "storefront": "web-ord-110",
+        "crm": "801DEMO00000110",
+        "erp": "4500000110",
+        "carrier": "TRK000000110"
+      }
+    },
+    {
+      "id": "order_011",
+      "entity": "order",
+      "label": "PED-2026 · Clínica Bem Cuidar",
+      "updatedAt": "2026-12-19T08:00:00Z",
+      "externalIds": {
+        "storefront": "web-ord-111",
+        "crm": "801DEMO00000111",
+        "erp": "4500000111",
+        "carrier": "TRK000000111"
+      }
+    },
+    {
+      "id": "order_012",
+      "entity": "order",
+      "label": "PED-2025 · Padaria Sol Nascente",
+      "updatedAt": "2026-12-19T03:00:00Z",
+      "externalIds": {
+        "storefront": "web-ord-112",
+        "crm": "801DEMO00000112",
+        "erp": "4500000112",
+        "carrier": "TRK000000112"
+      }
+    }
+  ],
+  "syncs": [
+    {
+      "id": "syn_024",
+      "entity": "customer",
+      "recordId": "customer_001",
+      "status": "succeeded",
+      "createdAt": "2026-12-21T14:59:00Z",
+      "finishedAt": "2026-12-21T14:59:00.890Z",
+      "steps": [
+        {
+          "key": "read-storefront",
+          "system": "storefront",
+          "protocol": "REST",
+          "operation": "GET /customers/{id}",
+          "status": "succeeded",
+          "request": "GET /customers/web-cus-101 HTTP/1.1\nAccept: application/json",
+          "response": "{\"id\":\"web-cus-101\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-21T14:59:00.120Z",
+              "durationMs": 91,
+              "outcome": "success",
+              "httpStatus": 200,
+              "error": null
+            }
+          ]
+        },
+        {
+          "key": "upsert-crm",
+          "system": "crm",
+          "protocol": "SOQL",
+          "operation": "Query + upsert Account",
+          "status": "succeeded",
+          "request": "SELECT Id, Name FROM Account WHERE Storefront_Id__c = 'web-cus-101' LIMIT 1",
+          "response": "{\"id\":\"001DEMO00000101\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-21T14:59:00.211Z",
+              "durationMs": 288,
+              "outcome": "success",
+              "httpStatus": 200,
+              "error": null
+            }
+          ]
+        },
+        {
+          "key": "upsert-erp",
+          "system": "erp",
+          "protocol": "ODATA",
+          "operation": "POST A_BusinessPartner",
+          "status": "succeeded",
+          "request": "POST /sap/opu/odata/sap/API_BUSINESS_PARTNER/A_BusinessPartner\n{\n  \"BusinessPartnerCategory\": \"2\",\n  \"OrganizationBPName1\": \"Mercado Boa Praça\"\n}",
+          "response": "{\"id\":\"1000000101\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-21T14:59:00.499Z",
+              "durationMs": 391,
+              "outcome": "success",
+              "httpStatus": 201,
+              "error": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "syn_023",
+      "entity": "customer",
+      "recordId": "customer_002",
+      "status": "succeeded",
+      "createdAt": "2026-12-21T14:12:00Z",
+      "finishedAt": "2026-12-21T14:12:00.858Z",
+      "steps": [
+        {
+          "key": "read-storefront",
+          "system": "storefront",
+          "protocol": "REST",
+          "operation": "GET /customers/{id}",
+          "status": "succeeded",
+          "request": "GET /customers/web-cus-102 HTTP/1.1\nAccept: application/json",
+          "response": "{\"id\":\"web-cus-102\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-21T14:12:00.120Z",
+              "durationMs": 111,
+              "outcome": "success",
+              "httpStatus": 200,
+              "error": null
+            }
+          ]
+        },
+        {
+          "key": "upsert-crm",
+          "system": "crm",
+          "protocol": "SOQL",
+          "operation": "Query + upsert Account",
+          "status": "succeeded",
+          "request": "SELECT Id, Name FROM Account WHERE Storefront_Id__c = 'web-cus-102' LIMIT 1",
+          "response": "{\"id\":\"001DEMO00000102\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-21T14:12:00.231Z",
+              "durationMs": 268,
+              "outcome": "success",
+              "httpStatus": 200,
+              "error": null
+            }
+          ]
+        },
+        {
+          "key": "upsert-erp",
+          "system": "erp",
+          "protocol": "ODATA",
+          "operation": "POST A_BusinessPartner",
+          "status": "succeeded",
+          "request": "POST /sap/opu/odata/sap/API_BUSINESS_PARTNER/A_BusinessPartner\n{\n  \"BusinessPartnerCategory\": \"2\",\n  \"OrganizationBPName1\": \"Oficina Três Rios\"\n}",
+          "response": "{\"id\":\"1000000102\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-21T14:12:00.499Z",
+              "durationMs": 359,
+              "outcome": "success",
+              "httpStatus": 201,
+              "error": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "syn_022",
+      "entity": "order",
+      "recordId": "order_001",
+      "status": "failed",
+      "createdAt": "2026-12-21T13:25:00Z",
+      "finishedAt": "2026-12-21T13:25:09.464Z",
+      "steps": [
+        {
+          "key": "read-storefront",
+          "system": "storefront",
+          "protocol": "REST",
+          "operation": "GET /orders/{id}",
+          "status": "succeeded",
+          "request": "GET /orders/web-ord-101 HTTP/1.1\nAccept: application/json",
+          "response": "{\"id\":\"web-ord-101\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-21T13:25:00.120Z",
+              "durationMs": 138,
+              "outcome": "success",
+              "httpStatus": 200,
+              "error": null
+            }
+          ]
+        },
+        {
+          "key": "upsert-crm-order",
+          "system": "crm",
+          "protocol": "SOQL",
+          "operation": "Query + upsert Order",
+          "status": "succeeded",
+          "request": "SELECT Id, AccountId FROM Order WHERE Storefront_Id__c = 'web-ord-101' LIMIT 1",
+          "response": "{\"id\":\"801DEMO00000101\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-21T13:25:00.258Z",
+              "durationMs": 214,
+              "outcome": "success",
+              "httpStatus": 200,
+              "error": null
+            }
+          ]
+        },
+        {
+          "key": "create-erp-order",
+          "system": "erp",
+          "protocol": "ODATA",
+          "operation": "POST A_SalesOrder",
+          "status": "failed",
+          "request": "POST /sap/opu/odata/sap/API_SALES_ORDER_SRV/A_SalesOrder\n{\n  \"SalesOrderType\": \"OR\",\n  \"PurchaseOrderByCustomer\": \"web-ord-101\"\n}",
+          "response": null,
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-21T13:25:00.472Z",
+              "durationMs": 352,
+              "outcome": "server_error",
+              "httpStatus": 503,
+              "error": "Serviço indisponível"
+            },
+            {
+              "number": 2,
+              "startedAt": "2026-12-21T13:25:01.324Z",
+              "durationMs": 430,
+              "outcome": "server_error",
+              "httpStatus": 503,
+              "error": "Serviço indisponível"
+            },
+            {
+              "number": 3,
+              "startedAt": "2026-12-21T13:25:02.754Z",
+              "durationMs": 360,
+              "outcome": "server_error",
+              "httpStatus": 503,
+              "error": "Serviço indisponível"
+            },
+            {
+              "number": 4,
+              "startedAt": "2026-12-21T13:25:05.114Z",
+              "durationMs": 350,
+              "outcome": "server_error",
+              "httpStatus": 503,
+              "error": "Serviço indisponível"
+            }
+          ]
+        },
+        {
+          "key": "request-shipment",
+          "system": "carrier",
+          "protocol": "SOAP",
+          "operation": "CreateShipment",
+          "status": "pending",
+          "request": "<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\n  <soap:Body>\n    <CreateShipment><Reference>web-ord-101</Reference></CreateShipment>\n  </soap:Body>\n</soap:Envelope>",
+          "response": null,
+          "attempts": []
+        }
+      ]
+    },
+    {
+      "id": "syn_021",
+      "entity": "customer",
+      "recordId": "customer_004",
+      "status": "succeeded",
+      "createdAt": "2026-12-21T12:38:00Z",
+      "finishedAt": "2026-12-21T12:38:00.854Z",
+      "steps": [
+        {
+          "key": "read-storefront",
+          "system": "storefront",
+          "protocol": "REST",
+          "operation": "GET /customers/{id}",
+          "status": "succeeded",
+          "request": "GET /customers/web-cus-104 HTTP/1.1\nAccept: application/json",
+          "response": "{\"id\":\"web-cus-104\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-21T12:38:00.120Z",
+              "durationMs": 82,
+              "outcome": "success",
+              "httpStatus": 200,
+              "error": null
+            }
+          ]
+        },
+        {
+          "key": "upsert-crm",
+          "system": "crm",
+          "protocol": "SOQL",
+          "operation": "Query + upsert Account",
+          "status": "succeeded",
+          "request": "SELECT Id, Name FROM Account WHERE Storefront_Id__c = 'web-cus-104' LIMIT 1",
+          "response": "{\"id\":\"001DEMO00000104\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-21T12:38:00.202Z",
+              "durationMs": 268,
+              "outcome": "success",
+              "httpStatus": 200,
+              "error": null
+            }
+          ]
+        },
+        {
+          "key": "upsert-erp",
+          "system": "erp",
+          "protocol": "ODATA",
+          "operation": "POST A_BusinessPartner",
+          "status": "succeeded",
+          "request": "POST /sap/opu/odata/sap/API_BUSINESS_PARTNER/A_BusinessPartner\n{\n  \"BusinessPartnerCategory\": \"2\",\n  \"OrganizationBPName1\": \"Construtora Pedra Lisa\"\n}",
+          "response": "{\"id\":\"1000000104\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-21T12:38:00.470Z",
+              "durationMs": 384,
+              "outcome": "success",
+              "httpStatus": 201,
+              "error": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "syn_020",
+      "entity": "customer",
+      "recordId": "customer_005",
+      "status": "succeeded",
+      "createdAt": "2026-12-21T11:51:00Z",
+      "finishedAt": "2026-12-21T11:51:03.114Z",
+      "steps": [
+        {
+          "key": "read-storefront",
+          "system": "storefront",
+          "protocol": "REST",
+          "operation": "GET /customers/{id}",
+          "status": "succeeded",
+          "request": "GET /customers/web-cus-105 HTTP/1.1\nAccept: application/json",
+          "response": "{\"id\":\"web-cus-105\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-21T11:51:00.120Z",
+              "durationMs": 94,
+              "outcome": "success",
+              "httpStatus": 200,
+              "error": null
+            }
+          ]
+        },
+        {
+          "key": "upsert-crm",
+          "system": "crm",
+          "protocol": "SOQL",
+          "operation": "Query + upsert Account",
+          "status": "succeeded",
+          "request": "SELECT Id, Name FROM Account WHERE Storefront_Id__c = 'web-cus-105' LIMIT 1",
+          "response": "{\"id\":\"001DEMO00000105\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-21T11:51:00.214Z",
+              "durationMs": 220,
+              "outcome": "success",
+              "httpStatus": 200,
+              "error": null
+            }
+          ]
+        },
+        {
+          "key": "upsert-erp",
+          "system": "erp",
+          "protocol": "ODATA",
+          "operation": "POST A_BusinessPartner",
+          "status": "succeeded",
+          "request": "POST /sap/opu/odata/sap/API_BUSINESS_PARTNER/A_BusinessPartner\n{\n  \"BusinessPartnerCategory\": \"2\",\n  \"OrganizationBPName1\": \"Clínica Bem Cuidar\"\n}",
+          "response": "{\"id\":\"1000000105\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-21T11:51:00.434Z",
+              "durationMs": 370,
+              "outcome": "server_error",
+              "httpStatus": 503,
+              "error": "Serviço indisponível"
+            },
+            {
+              "number": 2,
+              "startedAt": "2026-12-21T11:51:01.304Z",
+              "durationMs": 408,
+              "outcome": "server_error",
+              "httpStatus": 503,
+              "error": "Serviço indisponível"
+            },
+            {
+              "number": 3,
+              "startedAt": "2026-12-21T11:51:02.712Z",
+              "durationMs": 402,
+              "outcome": "success",
+              "httpStatus": 201,
+              "error": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "syn_019",
+      "entity": "customer",
+      "recordId": "customer_006",
+      "status": "succeeded",
+      "createdAt": "2026-12-21T11:04:00Z",
+      "finishedAt": "2026-12-21T11:04:00.845Z",
+      "steps": [
+        {
+          "key": "read-storefront",
+          "system": "storefront",
+          "protocol": "REST",
+          "operation": "GET /customers/{id}",
+          "status": "succeeded",
+          "request": "GET /customers/web-cus-106 HTTP/1.1\nAccept: application/json",
+          "response": "{\"id\":\"web-cus-106\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-21T11:04:00.120Z",
+              "durationMs": 69,
+              "outcome": "success",
+              "httpStatus": 200,
+              "error": null
+            }
+          ]
+        },
+        {
+          "key": "upsert-crm",
+          "system": "crm",
+          "protocol": "SOQL",
+          "operation": "Query + upsert Account",
+          "status": "succeeded",
+          "request": "SELECT Id, Name FROM Account WHERE Storefront_Id__c = 'web-cus-106' LIMIT 1",
+          "response": "{\"id\":\"001DEMO00000106\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-21T11:04:00.189Z",
+              "durationMs": 281,
+              "outcome": "success",
+              "httpStatus": 200,
+              "error": null
+            }
+          ]
+        },
+        {
+          "key": "upsert-erp",
+          "system": "erp",
+          "protocol": "ODATA",
+          "operation": "POST A_BusinessPartner",
+          "status": "succeeded",
+          "request": "POST /sap/opu/odata/sap/API_BUSINESS_PARTNER/A_BusinessPartner\n{\n  \"BusinessPartnerCategory\": \"2\",\n  \"OrganizationBPName1\": \"Livraria Página Dois\"\n}",
+          "response": "{\"id\":\"1000000106\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-21T11:04:00.470Z",
+              "durationMs": 375,
+              "outcome": "success",
+              "httpStatus": 201,
+              "error": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "syn_018",
+      "entity": "order",
+      "recordId": "order_005",
+      "status": "succeeded",
+      "createdAt": "2026-12-21T10:17:00Z",
+      "finishedAt": "2026-12-21T10:17:01.417Z",
+      "steps": [
+        {
+          "key": "read-storefront",
+          "system": "storefront",
+          "protocol": "REST",
+          "operation": "GET /orders/{id}",
+          "status": "succeeded",
+          "request": "GET /orders/web-ord-105 HTTP/1.1\nAccept: application/json",
+          "response": "{\"id\":\"web-ord-105\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-21T10:17:00.120Z",
+              "durationMs": 133,
+              "outcome": "success",
+              "httpStatus": 200,
+              "error": null
+            }
+          ]
+        },
+        {
+          "key": "upsert-crm-order",
+          "system": "crm",
+          "protocol": "SOQL",
+          "operation": "Query + upsert Order",
+          "status": "succeeded",
+          "request": "SELECT Id, AccountId FROM Order WHERE Storefront_Id__c = 'web-ord-105' LIMIT 1",
+          "response": "{\"id\":\"801DEMO00000105\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-21T10:17:00.253Z",
+              "durationMs": 288,
+              "outcome": "success",
+              "httpStatus": 200,
+              "error": null
+            }
+          ]
+        },
+        {
+          "key": "create-erp-order",
+          "system": "erp",
+          "protocol": "ODATA",
+          "operation": "POST A_SalesOrder",
+          "status": "succeeded",
+          "request": "POST /sap/opu/odata/sap/API_SALES_ORDER_SRV/A_SalesOrder\n{\n  \"SalesOrderType\": \"OR\",\n  \"PurchaseOrderByCustomer\": \"web-ord-105\"\n}",
+          "response": "{\"id\":\"4500000105\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-21T10:17:00.541Z",
+              "durationMs": 378,
+              "outcome": "success",
+              "httpStatus": 201,
+              "error": null
+            }
+          ]
+        },
+        {
+          "key": "request-shipment",
+          "system": "carrier",
+          "protocol": "SOAP",
+          "operation": "CreateShipment",
+          "status": "succeeded",
+          "request": "<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\n  <soap:Body>\n    <CreateShipment><Reference>web-ord-105</Reference></CreateShipment>\n  </soap:Body>\n</soap:Envelope>",
+          "response": "<CreateShipmentResponse><TrackingCode>TRK000000105</TrackingCode></CreateShipmentResponse>",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-21T10:17:00.919Z",
+              "durationMs": 498,
+              "outcome": "success",
+              "httpStatus": 200,
+              "error": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "syn_017",
+      "entity": "order",
+      "recordId": "order_006",
+      "status": "succeeded",
+      "createdAt": "2026-12-21T09:30:00Z",
+      "finishedAt": "2026-12-21T09:30:01.208Z",
+      "steps": [
+        {
+          "key": "read-storefront",
+          "system": "storefront",
+          "protocol": "REST",
+          "operation": "GET /orders/{id}",
+          "status": "succeeded",
+          "request": "GET /orders/web-ord-106 HTTP/1.1\nAccept: application/json",
+          "response": "{\"id\":\"web-ord-106\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-21T09:30:00.120Z",
+              "durationMs": 97,
+              "outcome": "success",
+              "httpStatus": 200,
+              "error": null
+            }
+          ]
+        },
+        {
+          "key": "upsert-crm-order",
+          "system": "crm",
+          "protocol": "SOQL",
+          "operation": "Query + upsert Order",
+          "status": "succeeded",
+          "request": "SELECT Id, AccountId FROM Order WHERE Storefront_Id__c = 'web-ord-106' LIMIT 1",
+          "response": "{\"id\":\"801DEMO00000106\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-21T09:30:00.217Z",
+              "durationMs": 205,
+              "outcome": "success",
+              "httpStatus": 200,
+              "error": null
+            }
+          ]
+        },
+        {
+          "key": "create-erp-order",
+          "system": "erp",
+          "protocol": "ODATA",
+          "operation": "POST A_SalesOrder",
+          "status": "succeeded",
+          "request": "POST /sap/opu/odata/sap/API_SALES_ORDER_SRV/A_SalesOrder\n{\n  \"SalesOrderType\": \"OR\",\n  \"PurchaseOrderByCustomer\": \"web-ord-106\"\n}",
+          "response": "{\"id\":\"4500000106\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-21T09:30:00.422Z",
+              "durationMs": 331,
+              "outcome": "success",
+              "httpStatus": 201,
+              "error": null
+            }
+          ]
+        },
+        {
+          "key": "request-shipment",
+          "system": "carrier",
+          "protocol": "SOAP",
+          "operation": "CreateShipment",
+          "status": "succeeded",
+          "request": "<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\n  <soap:Body>\n    <CreateShipment><Reference>web-ord-106</Reference></CreateShipment>\n  </soap:Body>\n</soap:Envelope>",
+          "response": "<CreateShipmentResponse><TrackingCode>TRK000000106</TrackingCode></CreateShipmentResponse>",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-21T09:30:00.753Z",
+              "durationMs": 455,
+              "outcome": "success",
+              "httpStatus": 200,
+              "error": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "syn_016",
+      "entity": "order",
+      "recordId": "order_007",
+      "status": "succeeded",
+      "createdAt": "2026-12-21T08:43:00Z",
+      "finishedAt": "2026-12-21T08:43:01.264Z",
+      "steps": [
+        {
+          "key": "read-storefront",
+          "system": "storefront",
+          "protocol": "REST",
+          "operation": "GET /orders/{id}",
+          "status": "succeeded",
+          "request": "GET /orders/web-ord-107 HTTP/1.1\nAccept: application/json",
+          "response": "{\"id\":\"web-ord-107\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-21T08:43:00.120Z",
+              "durationMs": 106,
+              "outcome": "success",
+              "httpStatus": 200,
+              "error": null
+            }
+          ]
+        },
+        {
+          "key": "upsert-crm-order",
+          "system": "crm",
+          "protocol": "SOQL",
+          "operation": "Query + upsert Order",
+          "status": "succeeded",
+          "request": "SELECT Id, AccountId FROM Order WHERE Storefront_Id__c = 'web-ord-107' LIMIT 1",
+          "response": "{\"id\":\"801DEMO00000107\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-21T08:43:00.226Z",
+              "durationMs": 271,
+              "outcome": "success",
+              "httpStatus": 200,
+              "error": null
+            }
+          ]
+        },
+        {
+          "key": "create-erp-order",
+          "system": "erp",
+          "protocol": "ODATA",
+          "operation": "POST A_SalesOrder",
+          "status": "succeeded",
+          "request": "POST /sap/opu/odata/sap/API_SALES_ORDER_SRV/A_SalesOrder\n{\n  \"SalesOrderType\": \"OR\",\n  \"PurchaseOrderByCustomer\": \"web-ord-107\"\n}",
+          "response": "{\"id\":\"4500000107\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-21T08:43:00.497Z",
+              "durationMs": 333,
+              "outcome": "success",
+              "httpStatus": 201,
+              "error": null
+            }
+          ]
+        },
+        {
+          "key": "request-shipment",
+          "system": "carrier",
+          "protocol": "SOAP",
+          "operation": "CreateShipment",
+          "status": "succeeded",
+          "request": "<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\n  <soap:Body>\n    <CreateShipment><Reference>web-ord-107</Reference></CreateShipment>\n  </soap:Body>\n</soap:Envelope>",
+          "response": "<CreateShipmentResponse><TrackingCode>TRK000000107</TrackingCode></CreateShipmentResponse>",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-21T08:43:00.830Z",
+              "durationMs": 434,
+              "outcome": "success",
+              "httpStatus": 200,
+              "error": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "syn_015",
+      "entity": "order",
+      "recordId": "order_008",
+      "status": "succeeded",
+      "createdAt": "2026-12-21T07:56:00Z",
+      "finishedAt": "2026-12-21T07:56:03.726Z",
+      "steps": [
+        {
+          "key": "read-storefront",
+          "system": "storefront",
+          "protocol": "REST",
+          "operation": "GET /orders/{id}",
+          "status": "succeeded",
+          "request": "GET /orders/web-ord-108 HTTP/1.1\nAccept: application/json",
+          "response": "{\"id\":\"web-ord-108\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-21T07:56:00.120Z",
+              "durationMs": 116,
+              "outcome": "success",
+              "httpStatus": 200,
+              "error": null
+            }
+          ]
+        },
+        {
+          "key": "upsert-crm-order",
+          "system": "crm",
+          "protocol": "SOQL",
+          "operation": "Query + upsert Order",
+          "status": "succeeded",
+          "request": "SELECT Id, AccountId FROM Order WHERE Storefront_Id__c = 'web-ord-108' LIMIT 1",
+          "response": "{\"id\":\"801DEMO00000108\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-21T07:56:00.236Z",
+              "durationMs": 266,
+              "outcome": "success",
+              "httpStatus": 200,
+              "error": null
+            }
+          ]
+        },
+        {
+          "key": "create-erp-order",
+          "system": "erp",
+          "protocol": "ODATA",
+          "operation": "POST A_SalesOrder",
+          "status": "succeeded",
+          "request": "POST /sap/opu/odata/sap/API_SALES_ORDER_SRV/A_SalesOrder\n{\n  \"SalesOrderType\": \"OR\",\n  \"PurchaseOrderByCustomer\": \"web-ord-108\"\n}",
+          "response": "{\"id\":\"4500000108\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-21T07:56:00.502Z",
+              "durationMs": 384,
+              "outcome": "server_error",
+              "httpStatus": 503,
+              "error": "Serviço indisponível"
+            },
+            {
+              "number": 2,
+              "startedAt": "2026-12-21T07:56:01.386Z",
+              "durationMs": 427,
+              "outcome": "server_error",
+              "httpStatus": 503,
+              "error": "Serviço indisponível"
+            },
+            {
+              "number": 3,
+              "startedAt": "2026-12-21T07:56:02.813Z",
+              "durationMs": 424,
+              "outcome": "success",
+              "httpStatus": 201,
+              "error": null
+            }
+          ]
+        },
+        {
+          "key": "request-shipment",
+          "system": "carrier",
+          "protocol": "SOAP",
+          "operation": "CreateShipment",
+          "status": "succeeded",
+          "request": "<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\n  <soap:Body>\n    <CreateShipment><Reference>web-ord-108</Reference></CreateShipment>\n  </soap:Body>\n</soap:Envelope>",
+          "response": "<CreateShipmentResponse><TrackingCode>TRK000000108</TrackingCode></CreateShipmentResponse>",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-21T07:56:03.237Z",
+              "durationMs": 489,
+              "outcome": "success",
+              "httpStatus": 200,
+              "error": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "syn_014",
+      "entity": "order",
+      "recordId": "order_009",
+      "status": "succeeded",
+      "createdAt": "2026-12-21T07:09:00Z",
+      "finishedAt": "2026-12-21T07:09:01.348Z",
+      "steps": [
+        {
+          "key": "read-storefront",
+          "system": "storefront",
+          "protocol": "REST",
+          "operation": "GET /orders/{id}",
+          "status": "succeeded",
+          "request": "GET /orders/web-ord-109 HTTP/1.1\nAccept: application/json",
+          "response": "{\"id\":\"web-ord-109\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-21T07:09:00.120Z",
+              "durationMs": 102,
+              "outcome": "success",
+              "httpStatus": 200,
+              "error": null
+            }
+          ]
+        },
+        {
+          "key": "upsert-crm-order",
+          "system": "crm",
+          "protocol": "SOQL",
+          "operation": "Query + upsert Order",
+          "status": "succeeded",
+          "request": "SELECT Id, AccountId FROM Order WHERE Storefront_Id__c = 'web-ord-109' LIMIT 1",
+          "response": "{\"id\":\"801DEMO00000109\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-21T07:09:00.222Z",
+              "durationMs": 240,
+              "outcome": "success",
+              "httpStatus": 200,
+              "error": null
+            }
+          ]
+        },
+        {
+          "key": "create-erp-order",
+          "system": "erp",
+          "protocol": "ODATA",
+          "operation": "POST A_SalesOrder",
+          "status": "succeeded",
+          "request": "POST /sap/opu/odata/sap/API_SALES_ORDER_SRV/A_SalesOrder\n{\n  \"SalesOrderType\": \"OR\",\n  \"PurchaseOrderByCustomer\": \"web-ord-109\"\n}",
+          "response": "{\"id\":\"4500000109\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-21T07:09:00.462Z",
+              "durationMs": 392,
+              "outcome": "success",
+              "httpStatus": 201,
+              "error": null
+            }
+          ]
+        },
+        {
+          "key": "request-shipment",
+          "system": "carrier",
+          "protocol": "SOAP",
+          "operation": "CreateShipment",
+          "status": "succeeded",
+          "request": "<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\n  <soap:Body>\n    <CreateShipment><Reference>web-ord-109</Reference></CreateShipment>\n  </soap:Body>\n</soap:Envelope>",
+          "response": "<CreateShipmentResponse><TrackingCode>TRK000000109</TrackingCode></CreateShipmentResponse>",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-21T07:09:00.854Z",
+              "durationMs": 494,
+              "outcome": "success",
+              "httpStatus": 200,
+              "error": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "syn_013",
+      "entity": "order",
+      "recordId": "order_010",
+      "status": "succeeded",
+      "createdAt": "2026-12-21T06:22:00Z",
+      "finishedAt": "2026-12-21T06:22:01.399Z",
+      "steps": [
+        {
+          "key": "read-storefront",
+          "system": "storefront",
+          "protocol": "REST",
+          "operation": "GET /orders/{id}",
+          "status": "succeeded",
+          "request": "GET /orders/web-ord-110 HTTP/1.1\nAccept: application/json",
+          "response": "{\"id\":\"web-ord-110\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-21T06:22:00.120Z",
+              "durationMs": 141,
+              "outcome": "success",
+              "httpStatus": 200,
+              "error": null
+            }
+          ]
+        },
+        {
+          "key": "upsert-crm-order",
+          "system": "crm",
+          "protocol": "SOQL",
+          "operation": "Query + upsert Order",
+          "status": "succeeded",
+          "request": "SELECT Id, AccountId FROM Order WHERE Storefront_Id__c = 'web-ord-110' LIMIT 1",
+          "response": "{\"id\":\"801DEMO00000110\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-21T06:22:00.261Z",
+              "durationMs": 229,
+              "outcome": "success",
+              "httpStatus": 200,
+              "error": null
+            }
+          ]
+        },
+        {
+          "key": "create-erp-order",
+          "system": "erp",
+          "protocol": "ODATA",
+          "operation": "POST A_SalesOrder",
+          "status": "succeeded",
+          "request": "POST /sap/opu/odata/sap/API_SALES_ORDER_SRV/A_SalesOrder\n{\n  \"SalesOrderType\": \"OR\",\n  \"PurchaseOrderByCustomer\": \"web-ord-110\"\n}",
+          "response": "{\"id\":\"4500000110\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-21T06:22:00.490Z",
+              "durationMs": 422,
+              "outcome": "success",
+              "httpStatus": 201,
+              "error": null
+            }
+          ]
+        },
+        {
+          "key": "request-shipment",
+          "system": "carrier",
+          "protocol": "SOAP",
+          "operation": "CreateShipment",
+          "status": "succeeded",
+          "request": "<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\n  <soap:Body>\n    <CreateShipment><Reference>web-ord-110</Reference></CreateShipment>\n  </soap:Body>\n</soap:Envelope>",
+          "response": "<CreateShipmentResponse><TrackingCode>TRK000000110</TrackingCode></CreateShipmentResponse>",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-21T06:22:00.912Z",
+              "durationMs": 487,
+              "outcome": "success",
+              "httpStatus": 200,
+              "error": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "syn_012",
+      "entity": "order",
+      "recordId": "order_011",
+      "status": "succeeded",
+      "createdAt": "2026-12-21T05:35:00Z",
+      "finishedAt": "2026-12-21T05:35:01.284Z",
+      "steps": [
+        {
+          "key": "read-storefront",
+          "system": "storefront",
+          "protocol": "REST",
+          "operation": "GET /orders/{id}",
+          "status": "succeeded",
+          "request": "GET /orders/web-ord-111 HTTP/1.1\nAccept: application/json",
+          "response": "{\"id\":\"web-ord-111\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-21T05:35:00.120Z",
+              "durationMs": 82,
+              "outcome": "success",
+              "httpStatus": 200,
+              "error": null
+            }
+          ]
+        },
+        {
+          "key": "upsert-crm-order",
+          "system": "crm",
+          "protocol": "SOQL",
+          "operation": "Query + upsert Order",
+          "status": "succeeded",
+          "request": "SELECT Id, AccountId FROM Order WHERE Storefront_Id__c = 'web-ord-111' LIMIT 1",
+          "response": "{\"id\":\"801DEMO00000111\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-21T05:35:00.202Z",
+              "durationMs": 256,
+              "outcome": "success",
+              "httpStatus": 200,
+              "error": null
+            }
+          ]
+        },
+        {
+          "key": "create-erp-order",
+          "system": "erp",
+          "protocol": "ODATA",
+          "operation": "POST A_SalesOrder",
+          "status": "succeeded",
+          "request": "POST /sap/opu/odata/sap/API_SALES_ORDER_SRV/A_SalesOrder\n{\n  \"SalesOrderType\": \"OR\",\n  \"PurchaseOrderByCustomer\": \"web-ord-111\"\n}",
+          "response": "{\"id\":\"4500000111\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-21T05:35:00.458Z",
+              "durationMs": 406,
+              "outcome": "success",
+              "httpStatus": 201,
+              "error": null
+            }
+          ]
+        },
+        {
+          "key": "request-shipment",
+          "system": "carrier",
+          "protocol": "SOAP",
+          "operation": "CreateShipment",
+          "status": "succeeded",
+          "request": "<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\n  <soap:Body>\n    <CreateShipment><Reference>web-ord-111</Reference></CreateShipment>\n  </soap:Body>\n</soap:Envelope>",
+          "response": "<CreateShipmentResponse><TrackingCode>TRK000000111</TrackingCode></CreateShipmentResponse>",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-21T05:35:00.864Z",
+              "durationMs": 420,
+              "outcome": "success",
+              "httpStatus": 200,
+              "error": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "syn_011",
+      "entity": "order",
+      "recordId": "order_012",
+      "status": "succeeded",
+      "createdAt": "2026-12-21T04:48:00Z",
+      "finishedAt": "2026-12-21T04:48:01.391Z",
+      "steps": [
+        {
+          "key": "read-storefront",
+          "system": "storefront",
+          "protocol": "REST",
+          "operation": "GET /orders/{id}",
+          "status": "succeeded",
+          "request": "GET /orders/web-ord-112 HTTP/1.1\nAccept: application/json",
+          "response": "{\"id\":\"web-ord-112\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-21T04:48:00.120Z",
+              "durationMs": 153,
+              "outcome": "success",
+              "httpStatus": 200,
+              "error": null
+            }
+          ]
+        },
+        {
+          "key": "upsert-crm-order",
+          "system": "crm",
+          "protocol": "SOQL",
+          "operation": "Query + upsert Order",
+          "status": "succeeded",
+          "request": "SELECT Id, AccountId FROM Order WHERE Storefront_Id__c = 'web-ord-112' LIMIT 1",
+          "response": "{\"id\":\"801DEMO00000112\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-21T04:48:00.273Z",
+              "durationMs": 272,
+              "outcome": "success",
+              "httpStatus": 200,
+              "error": null
+            }
+          ]
+        },
+        {
+          "key": "create-erp-order",
+          "system": "erp",
+          "protocol": "ODATA",
+          "operation": "POST A_SalesOrder",
+          "status": "succeeded",
+          "request": "POST /sap/opu/odata/sap/API_SALES_ORDER_SRV/A_SalesOrder\n{\n  \"SalesOrderType\": \"OR\",\n  \"PurchaseOrderByCustomer\": \"web-ord-112\"\n}",
+          "response": "{\"id\":\"4500000112\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-21T04:48:00.545Z",
+              "durationMs": 428,
+              "outcome": "success",
+              "httpStatus": 201,
+              "error": null
+            }
+          ]
+        },
+        {
+          "key": "request-shipment",
+          "system": "carrier",
+          "protocol": "SOAP",
+          "operation": "CreateShipment",
+          "status": "succeeded",
+          "request": "<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\n  <soap:Body>\n    <CreateShipment><Reference>web-ord-112</Reference></CreateShipment>\n  </soap:Body>\n</soap:Envelope>",
+          "response": "<CreateShipmentResponse><TrackingCode>TRK000000112</TrackingCode></CreateShipmentResponse>",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-21T04:48:00.973Z",
+              "durationMs": 418,
+              "outcome": "success",
+              "httpStatus": 200,
+              "error": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "syn_010",
+      "entity": "customer",
+      "recordId": "customer_001",
+      "status": "succeeded",
+      "createdAt": "2026-12-21T04:01:00Z",
+      "finishedAt": "2026-12-21T04:01:00.866Z",
+      "steps": [
+        {
+          "key": "read-storefront",
+          "system": "storefront",
+          "protocol": "REST",
+          "operation": "GET /customers/{id}",
+          "status": "succeeded",
+          "request": "GET /customers/web-cus-101 HTTP/1.1\nAccept: application/json",
+          "response": "{\"id\":\"web-cus-101\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-21T04:01:00.120Z",
+              "durationMs": 135,
+              "outcome": "success",
+              "httpStatus": 200,
+              "error": null
+            }
+          ]
+        },
+        {
+          "key": "upsert-crm",
+          "system": "crm",
+          "protocol": "SOQL",
+          "operation": "Query + upsert Account",
+          "status": "succeeded",
+          "request": "SELECT Id, Name FROM Account WHERE Storefront_Id__c = 'web-cus-101' LIMIT 1",
+          "response": "{\"id\":\"001DEMO00000101\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-21T04:01:00.255Z",
+              "durationMs": 285,
+              "outcome": "success",
+              "httpStatus": 200,
+              "error": null
+            }
+          ]
+        },
+        {
+          "key": "upsert-erp",
+          "system": "erp",
+          "protocol": "ODATA",
+          "operation": "POST A_BusinessPartner",
+          "status": "succeeded",
+          "request": "POST /sap/opu/odata/sap/API_BUSINESS_PARTNER/A_BusinessPartner\n{\n  \"BusinessPartnerCategory\": \"2\",\n  \"OrganizationBPName1\": \"Mercado Boa Praça\"\n}",
+          "response": "{\"id\":\"1000000101\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-21T04:01:00.540Z",
+              "durationMs": 326,
+              "outcome": "success",
+              "httpStatus": 201,
+              "error": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "syn_009",
+      "entity": "customer",
+      "recordId": "customer_002",
+      "status": "succeeded",
+      "createdAt": "2026-12-21T03:14:00Z",
+      "finishedAt": "2026-12-21T03:14:03.230Z",
+      "steps": [
+        {
+          "key": "read-storefront",
+          "system": "storefront",
+          "protocol": "REST",
+          "operation": "GET /customers/{id}",
+          "status": "succeeded",
+          "request": "GET /customers/web-cus-102 HTTP/1.1\nAccept: application/json",
+          "response": "{\"id\":\"web-cus-102\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-21T03:14:00.120Z",
+              "durationMs": 92,
+              "outcome": "success",
+              "httpStatus": 200,
+              "error": null
+            }
+          ]
+        },
+        {
+          "key": "upsert-crm",
+          "system": "crm",
+          "protocol": "SOQL",
+          "operation": "Query + upsert Account",
+          "status": "succeeded",
+          "request": "SELECT Id, Name FROM Account WHERE Storefront_Id__c = 'web-cus-102' LIMIT 1",
+          "response": "{\"id\":\"001DEMO00000102\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-21T03:14:00.212Z",
+              "durationMs": 286,
+              "outcome": "success",
+              "httpStatus": 200,
+              "error": null
+            }
+          ]
+        },
+        {
+          "key": "upsert-erp",
+          "system": "erp",
+          "protocol": "ODATA",
+          "operation": "POST A_BusinessPartner",
+          "status": "succeeded",
+          "request": "POST /sap/opu/odata/sap/API_BUSINESS_PARTNER/A_BusinessPartner\n{\n  \"BusinessPartnerCategory\": \"2\",\n  \"OrganizationBPName1\": \"Oficina Três Rios\"\n}",
+          "response": "{\"id\":\"1000000102\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-21T03:14:00.498Z",
+              "durationMs": 430,
+              "outcome": "server_error",
+              "httpStatus": 503,
+              "error": "Serviço indisponível"
+            },
+            {
+              "number": 2,
+              "startedAt": "2026-12-21T03:14:01.428Z",
+              "durationMs": 401,
+              "outcome": "server_error",
+              "httpStatus": 503,
+              "error": "Serviço indisponível"
+            },
+            {
+              "number": 3,
+              "startedAt": "2026-12-21T03:14:02.829Z",
+              "durationMs": 401,
+              "outcome": "success",
+              "httpStatus": 201,
+              "error": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "syn_008",
+      "entity": "customer",
+      "recordId": "customer_003",
+      "status": "succeeded",
+      "createdAt": "2026-12-21T02:27:00Z",
+      "finishedAt": "2026-12-21T02:27:00.896Z",
+      "steps": [
+        {
+          "key": "read-storefront",
+          "system": "storefront",
+          "protocol": "REST",
+          "operation": "GET /customers/{id}",
+          "status": "succeeded",
+          "request": "GET /customers/web-cus-103 HTTP/1.1\nAccept: application/json",
+          "response": "{\"id\":\"web-cus-103\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-21T02:27:00.120Z",
+              "durationMs": 140,
+              "outcome": "success",
+              "httpStatus": 200,
+              "error": null
+            }
+          ]
+        },
+        {
+          "key": "upsert-crm",
+          "system": "crm",
+          "protocol": "SOQL",
+          "operation": "Query + upsert Account",
+          "status": "succeeded",
+          "request": "SELECT Id, Name FROM Account WHERE Storefront_Id__c = 'web-cus-103' LIMIT 1",
+          "response": "{\"id\":\"001DEMO00000103\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-21T02:27:00.260Z",
+              "durationMs": 280,
+              "outcome": "success",
+              "httpStatus": 200,
+              "error": null
+            }
+          ]
+        },
+        {
+          "key": "upsert-erp",
+          "system": "erp",
+          "protocol": "ODATA",
+          "operation": "POST A_BusinessPartner",
+          "status": "succeeded",
+          "request": "POST /sap/opu/odata/sap/API_BUSINESS_PARTNER/A_BusinessPartner\n{\n  \"BusinessPartnerCategory\": \"2\",\n  \"OrganizationBPName1\": \"Padaria Sol Nascente\"\n}",
+          "response": "{\"id\":\"1000000103\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-21T02:27:00.540Z",
+              "durationMs": 356,
+              "outcome": "success",
+              "httpStatus": 201,
+              "error": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "syn_007",
+      "entity": "customer",
+      "recordId": "customer_004",
+      "status": "succeeded",
+      "createdAt": "2026-12-21T01:40:00Z",
+      "finishedAt": "2026-12-21T01:40:00.895Z",
+      "steps": [
+        {
+          "key": "read-storefront",
+          "system": "storefront",
+          "protocol": "REST",
+          "operation": "GET /customers/{id}",
+          "status": "succeeded",
+          "request": "GET /customers/web-cus-104 HTTP/1.1\nAccept: application/json",
+          "response": "{\"id\":\"web-cus-104\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-21T01:40:00.120Z",
+              "durationMs": 127,
+              "outcome": "success",
+              "httpStatus": 200,
+              "error": null
+            }
+          ]
+        },
+        {
+          "key": "upsert-crm",
+          "system": "crm",
+          "protocol": "SOQL",
+          "operation": "Query + upsert Account",
+          "status": "succeeded",
+          "request": "SELECT Id, Name FROM Account WHERE Storefront_Id__c = 'web-cus-104' LIMIT 1",
+          "response": "{\"id\":\"001DEMO00000104\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-21T01:40:00.247Z",
+              "durationMs": 282,
+              "outcome": "success",
+              "httpStatus": 200,
+              "error": null
+            }
+          ]
+        },
+        {
+          "key": "upsert-erp",
+          "system": "erp",
+          "protocol": "ODATA",
+          "operation": "POST A_BusinessPartner",
+          "status": "succeeded",
+          "request": "POST /sap/opu/odata/sap/API_BUSINESS_PARTNER/A_BusinessPartner\n{\n  \"BusinessPartnerCategory\": \"2\",\n  \"OrganizationBPName1\": \"Construtora Pedra Lisa\"\n}",
+          "response": "{\"id\":\"1000000104\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-21T01:40:00.529Z",
+              "durationMs": 366,
+              "outcome": "success",
+              "httpStatus": 201,
+              "error": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "syn_006",
+      "entity": "customer",
+      "recordId": "customer_005",
+      "status": "succeeded",
+      "createdAt": "2026-12-21T00:53:00Z",
+      "finishedAt": "2026-12-21T00:53:00.865Z",
+      "steps": [
+        {
+          "key": "read-storefront",
+          "system": "storefront",
+          "protocol": "REST",
+          "operation": "GET /customers/{id}",
+          "status": "succeeded",
+          "request": "GET /customers/web-cus-105 HTTP/1.1\nAccept: application/json",
+          "response": "{\"id\":\"web-cus-105\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-21T00:53:00.120Z",
+              "durationMs": 103,
+              "outcome": "success",
+              "httpStatus": 200,
+              "error": null
+            }
+          ]
+        },
+        {
+          "key": "upsert-crm",
+          "system": "crm",
+          "protocol": "SOQL",
+          "operation": "Query + upsert Account",
+          "status": "succeeded",
+          "request": "SELECT Id, Name FROM Account WHERE Storefront_Id__c = 'web-cus-105' LIMIT 1",
+          "response": "{\"id\":\"001DEMO00000105\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-21T00:53:00.223Z",
+              "durationMs": 218,
+              "outcome": "success",
+              "httpStatus": 200,
+              "error": null
+            }
+          ]
+        },
+        {
+          "key": "upsert-erp",
+          "system": "erp",
+          "protocol": "ODATA",
+          "operation": "POST A_BusinessPartner",
+          "status": "succeeded",
+          "request": "POST /sap/opu/odata/sap/API_BUSINESS_PARTNER/A_BusinessPartner\n{\n  \"BusinessPartnerCategory\": \"2\",\n  \"OrganizationBPName1\": \"Clínica Bem Cuidar\"\n}",
+          "response": "{\"id\":\"1000000105\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-21T00:53:00.441Z",
+              "durationMs": 424,
+              "outcome": "success",
+              "httpStatus": 201,
+              "error": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "syn_005",
+      "entity": "customer",
+      "recordId": "customer_006",
+      "status": "succeeded",
+      "createdAt": "2026-12-21T00:06:00Z",
+      "finishedAt": "2026-12-21T00:06:00.846Z",
+      "steps": [
+        {
+          "key": "read-storefront",
+          "system": "storefront",
+          "protocol": "REST",
+          "operation": "GET /customers/{id}",
+          "status": "succeeded",
+          "request": "GET /customers/web-cus-106 HTTP/1.1\nAccept: application/json",
+          "response": "{\"id\":\"web-cus-106\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-21T00:06:00.120Z",
+              "durationMs": 158,
+              "outcome": "success",
+              "httpStatus": 200,
+              "error": null
+            }
+          ]
+        },
+        {
+          "key": "upsert-crm",
+          "system": "crm",
+          "protocol": "SOQL",
+          "operation": "Query + upsert Account",
+          "status": "succeeded",
+          "request": "SELECT Id, Name FROM Account WHERE Storefront_Id__c = 'web-cus-106' LIMIT 1",
+          "response": "{\"id\":\"001DEMO00000106\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-21T00:06:00.278Z",
+              "durationMs": 213,
+              "outcome": "success",
+              "httpStatus": 200,
+              "error": null
+            }
+          ]
+        },
+        {
+          "key": "upsert-erp",
+          "system": "erp",
+          "protocol": "ODATA",
+          "operation": "POST A_BusinessPartner",
+          "status": "succeeded",
+          "request": "POST /sap/opu/odata/sap/API_BUSINESS_PARTNER/A_BusinessPartner\n{\n  \"BusinessPartnerCategory\": \"2\",\n  \"OrganizationBPName1\": \"Livraria Página Dois\"\n}",
+          "response": "{\"id\":\"1000000106\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-21T00:06:00.491Z",
+              "durationMs": 355,
+              "outcome": "success",
+              "httpStatus": 201,
+              "error": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "syn_004",
+      "entity": "order",
+      "recordId": "order_005",
+      "status": "succeeded",
+      "createdAt": "2026-12-20T23:19:00Z",
+      "finishedAt": "2026-12-20T23:19:01.307Z",
+      "steps": [
+        {
+          "key": "read-storefront",
+          "system": "storefront",
+          "protocol": "REST",
+          "operation": "GET /orders/{id}",
+          "status": "succeeded",
+          "request": "GET /orders/web-ord-105 HTTP/1.1\nAccept: application/json",
+          "response": "{\"id\":\"web-ord-105\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-20T23:19:00.120Z",
+              "durationMs": 98,
+              "outcome": "success",
+              "httpStatus": 200,
+              "error": null
+            }
+          ]
+        },
+        {
+          "key": "upsert-crm-order",
+          "system": "crm",
+          "protocol": "SOQL",
+          "operation": "Query + upsert Order",
+          "status": "succeeded",
+          "request": "SELECT Id, AccountId FROM Order WHERE Storefront_Id__c = 'web-ord-105' LIMIT 1",
+          "response": "{\"id\":\"801DEMO00000105\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-20T23:19:00.218Z",
+              "durationMs": 257,
+              "outcome": "success",
+              "httpStatus": 200,
+              "error": null
+            }
+          ]
+        },
+        {
+          "key": "create-erp-order",
+          "system": "erp",
+          "protocol": "ODATA",
+          "operation": "POST A_SalesOrder",
+          "status": "succeeded",
+          "request": "POST /sap/opu/odata/sap/API_SALES_ORDER_SRV/A_SalesOrder\n{\n  \"SalesOrderType\": \"OR\",\n  \"PurchaseOrderByCustomer\": \"web-ord-105\"\n}",
+          "response": "{\"id\":\"4500000105\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-20T23:19:00.475Z",
+              "durationMs": 434,
+              "outcome": "success",
+              "httpStatus": 201,
+              "error": null
+            }
+          ]
+        },
+        {
+          "key": "request-shipment",
+          "system": "carrier",
+          "protocol": "SOAP",
+          "operation": "CreateShipment",
+          "status": "succeeded",
+          "request": "<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\n  <soap:Body>\n    <CreateShipment><Reference>web-ord-105</Reference></CreateShipment>\n  </soap:Body>\n</soap:Envelope>",
+          "response": "<CreateShipmentResponse><TrackingCode>TRK000000105</TrackingCode></CreateShipmentResponse>",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-20T23:19:00.909Z",
+              "durationMs": 398,
+              "outcome": "success",
+              "httpStatus": 200,
+              "error": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "syn_003",
+      "entity": "order",
+      "recordId": "order_006",
+      "status": "succeeded",
+      "createdAt": "2026-12-20T22:32:00Z",
+      "finishedAt": "2026-12-20T22:32:01.350Z",
+      "steps": [
+        {
+          "key": "read-storefront",
+          "system": "storefront",
+          "protocol": "REST",
+          "operation": "GET /orders/{id}",
+          "status": "succeeded",
+          "request": "GET /orders/web-ord-106 HTTP/1.1\nAccept: application/json",
+          "response": "{\"id\":\"web-ord-106\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-20T22:32:00.120Z",
+              "durationMs": 130,
+              "outcome": "success",
+              "httpStatus": 200,
+              "error": null
+            }
+          ]
+        },
+        {
+          "key": "upsert-crm-order",
+          "system": "crm",
+          "protocol": "SOQL",
+          "operation": "Query + upsert Order",
+          "status": "succeeded",
+          "request": "SELECT Id, AccountId FROM Order WHERE Storefront_Id__c = 'web-ord-106' LIMIT 1",
+          "response": "{\"id\":\"801DEMO00000106\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-20T22:32:00.250Z",
+              "durationMs": 287,
+              "outcome": "success",
+              "httpStatus": 200,
+              "error": null
+            }
+          ]
+        },
+        {
+          "key": "create-erp-order",
+          "system": "erp",
+          "protocol": "ODATA",
+          "operation": "POST A_SalesOrder",
+          "status": "succeeded",
+          "request": "POST /sap/opu/odata/sap/API_SALES_ORDER_SRV/A_SalesOrder\n{\n  \"SalesOrderType\": \"OR\",\n  \"PurchaseOrderByCustomer\": \"web-ord-106\"\n}",
+          "response": "{\"id\":\"4500000106\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-20T22:32:00.537Z",
+              "durationMs": 338,
+              "outcome": "success",
+              "httpStatus": 201,
+              "error": null
+            }
+          ]
+        },
+        {
+          "key": "request-shipment",
+          "system": "carrier",
+          "protocol": "SOAP",
+          "operation": "CreateShipment",
+          "status": "succeeded",
+          "request": "<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\n  <soap:Body>\n    <CreateShipment><Reference>web-ord-106</Reference></CreateShipment>\n  </soap:Body>\n</soap:Envelope>",
+          "response": "<CreateShipmentResponse><TrackingCode>TRK000000106</TrackingCode></CreateShipmentResponse>",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-20T22:32:00.875Z",
+              "durationMs": 475,
+              "outcome": "success",
+              "httpStatus": 200,
+              "error": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "syn_002",
+      "entity": "order",
+      "recordId": "order_007",
+      "status": "succeeded",
+      "createdAt": "2026-12-20T21:45:00Z",
+      "finishedAt": "2026-12-20T21:45:01.330Z",
+      "steps": [
+        {
+          "key": "read-storefront",
+          "system": "storefront",
+          "protocol": "REST",
+          "operation": "GET /orders/{id}",
+          "status": "succeeded",
+          "request": "GET /orders/web-ord-107 HTTP/1.1\nAccept: application/json",
+          "response": "{\"id\":\"web-ord-107\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-20T21:45:00.120Z",
+              "durationMs": 126,
+              "outcome": "success",
+              "httpStatus": 200,
+              "error": null
+            }
+          ]
+        },
+        {
+          "key": "upsert-crm-order",
+          "system": "crm",
+          "protocol": "SOQL",
+          "operation": "Query + upsert Order",
+          "status": "succeeded",
+          "request": "SELECT Id, AccountId FROM Order WHERE Storefront_Id__c = 'web-ord-107' LIMIT 1",
+          "response": "{\"id\":\"801DEMO00000107\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-20T21:45:00.246Z",
+              "durationMs": 197,
+              "outcome": "success",
+              "httpStatus": 200,
+              "error": null
+            }
+          ]
+        },
+        {
+          "key": "create-erp-order",
+          "system": "erp",
+          "protocol": "ODATA",
+          "operation": "POST A_SalesOrder",
+          "status": "succeeded",
+          "request": "POST /sap/opu/odata/sap/API_SALES_ORDER_SRV/A_SalesOrder\n{\n  \"SalesOrderType\": \"OR\",\n  \"PurchaseOrderByCustomer\": \"web-ord-107\"\n}",
+          "response": "{\"id\":\"4500000107\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-20T21:45:00.443Z",
+              "durationMs": 406,
+              "outcome": "success",
+              "httpStatus": 201,
+              "error": null
+            }
+          ]
+        },
+        {
+          "key": "request-shipment",
+          "system": "carrier",
+          "protocol": "SOAP",
+          "operation": "CreateShipment",
+          "status": "succeeded",
+          "request": "<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\n  <soap:Body>\n    <CreateShipment><Reference>web-ord-107</Reference></CreateShipment>\n  </soap:Body>\n</soap:Envelope>",
+          "response": "<CreateShipmentResponse><TrackingCode>TRK000000107</TrackingCode></CreateShipmentResponse>",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-20T21:45:00.849Z",
+              "durationMs": 481,
+              "outcome": "success",
+              "httpStatus": 200,
+              "error": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "syn_001",
+      "entity": "order",
+      "recordId": "order_008",
+      "status": "succeeded",
+      "createdAt": "2026-12-20T20:58:00Z",
+      "finishedAt": "2026-12-20T20:58:01.340Z",
+      "steps": [
+        {
+          "key": "read-storefront",
+          "system": "storefront",
+          "protocol": "REST",
+          "operation": "GET /orders/{id}",
+          "status": "succeeded",
+          "request": "GET /orders/web-ord-108 HTTP/1.1\nAccept: application/json",
+          "response": "{\"id\":\"web-ord-108\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-20T20:58:00.120Z",
+              "durationMs": 129,
+              "outcome": "success",
+              "httpStatus": 200,
+              "error": null
+            }
+          ]
+        },
+        {
+          "key": "upsert-crm-order",
+          "system": "crm",
+          "protocol": "SOQL",
+          "operation": "Query + upsert Order",
+          "status": "succeeded",
+          "request": "SELECT Id, AccountId FROM Order WHERE Storefront_Id__c = 'web-ord-108' LIMIT 1",
+          "response": "{\"id\":\"801DEMO00000108\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-20T20:58:00.249Z",
+              "durationMs": 243,
+              "outcome": "success",
+              "httpStatus": 200,
+              "error": null
+            }
+          ]
+        },
+        {
+          "key": "create-erp-order",
+          "system": "erp",
+          "protocol": "ODATA",
+          "operation": "POST A_SalesOrder",
+          "status": "succeeded",
+          "request": "POST /sap/opu/odata/sap/API_SALES_ORDER_SRV/A_SalesOrder\n{\n  \"SalesOrderType\": \"OR\",\n  \"PurchaseOrderByCustomer\": \"web-ord-108\"\n}",
+          "response": "{\"id\":\"4500000108\"}",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-20T20:58:00.492Z",
+              "durationMs": 420,
+              "outcome": "success",
+              "httpStatus": 201,
+              "error": null
+            }
+          ]
+        },
+        {
+          "key": "request-shipment",
+          "system": "carrier",
+          "protocol": "SOAP",
+          "operation": "CreateShipment",
+          "status": "succeeded",
+          "request": "<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\n  <soap:Body>\n    <CreateShipment><Reference>web-ord-108</Reference></CreateShipment>\n  </soap:Body>\n</soap:Envelope>",
+          "response": "<CreateShipmentResponse><TrackingCode>TRK000000108</TrackingCode></CreateShipmentResponse>",
+          "attempts": [
+            {
+              "number": 1,
+              "startedAt": "2026-12-20T20:58:00.912Z",
+              "durationMs": 428,
+              "outcome": "success",
+              "httpStatus": 200,
+              "error": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "flows": {
+    "customer": [
+      [
+        "read-storefront",
+        "storefront",
+        "GET /customers/{id}"
+      ],
+      [
+        "upsert-crm",
+        "crm",
+        "Query + upsert Account"
+      ],
+      [
+        "upsert-erp",
+        "erp",
+        "POST A_BusinessPartner"
+      ]
+    ],
+    "order": [
+      [
+        "read-storefront",
+        "storefront",
+        "GET /orders/{id}"
+      ],
+      [
+        "upsert-crm-order",
+        "crm",
+        "Query + upsert Order"
+      ],
+      [
+        "create-erp-order",
+        "erp",
+        "POST A_SalesOrder"
+      ],
+      [
+        "request-shipment",
+        "carrier",
+        "CreateShipment"
+      ]
+    ]
+  }
+}

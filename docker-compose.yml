@@ -1,0 +1,100 @@
+# Sobe a API, os quatro sistemas simulados e a interface. Tudo publicado só em 127.0.0.1.
+# Sem restart automático: a demo não sobe sozinha com a máquina. Reset: docker compose down -v
+name: portfolio-hub
+
+x-api-env: &api-env
+  HOST: 0.0.0.0
+  DATA_DIR: /app/data
+  FIXTURE_PATH: /app/contracts/fixtures/integration-hub.json
+  CORS_ORIGIN: http://127.0.0.1:4711
+  STOREFRONT_URL: http://storefront:4712
+  CRM_URL: http://crm:4713
+  ERP_URL: http://erp:4714
+  CARRIER_URL: http://carrier:4715
+
+services:
+  api:
+    build: { context: ., dockerfile: Dockerfile }
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    environment: { <<: *api-env, ROLE: api, API_PORT: "4710" }
+    ports: ["127.0.0.1:4710:4710"]
+    volumes: ["hub-data:/app/data"]
+    depends_on:
+      storefront: { condition: service_healthy }
+      crm: { condition: service_healthy }
+      erp: { condition: service_healthy }
+      carrier: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4710/api/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  storefront:
+    build: { context: ., dockerfile: Dockerfile }
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    environment: { <<: *api-env, ROLE: storefront, STOREFRONT_URL: "http://0.0.0.0:4712" }
+    ports: ["127.0.0.1:4712:4712"]
+    volumes: ["hub-data:/app/data"]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4712/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  crm:
+    build: { context: ., dockerfile: Dockerfile }
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    environment: { <<: *api-env, ROLE: crm, CRM_URL: "http://0.0.0.0:4713" }
+    ports: ["127.0.0.1:4713:4713"]
+    volumes: ["hub-data:/app/data"]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4713/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  erp:
+    build: { context: ., dockerfile: Dockerfile }
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    environment: { <<: *api-env, ROLE: erp, ERP_URL: "http://0.0.0.0:4714" }
+    ports: ["127.0.0.1:4714:4714"]
+    volumes: ["hub-data:/app/data"]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4714/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  carrier:
+    build: { context: ., dockerfile: Dockerfile }
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    environment: { <<: *api-env, ROLE: carrier, CARRIER_URL: "http://0.0.0.0:4715" }
+    ports: ["127.0.0.1:4715:4715"]
+    volumes: ["hub-data:/app/data"]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4715/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  web:
+    build: { context: ., dockerfile: Dockerfile.web, args: { VITE_API_BASE: "http://127.0.0.1:4710" } }
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    ports: ["127.0.0.1:4711:4711"]
+    depends_on:
+      api: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4711/demos/integration-hub/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  hub-data:
